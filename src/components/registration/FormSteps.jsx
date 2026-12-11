@@ -410,7 +410,12 @@ export const ResidenceStep = ({
       name="birthaddress"
       label="مقر السكن الأصلي (كما في بطاقة التعريف)"
       rules={[
-        ValidationService.getArabicOnlyRule(),
+        { required: true, message: ERROR_MESSAGES.REQUIRED },
+        ValidationService.getArabicWithNumbersRule(),
+        { 
+          min: VALIDATION_RULES.NAME.MIN_LENGTH, 
+          message: ERROR_MESSAGES.MIN_LENGTH 
+        }
       ]}
       style={formItemStyle}
     >
@@ -429,7 +434,7 @@ export const ResidenceStep = ({
       label="مقر السكن الحالي (العنوان الكامل)"
       rules={[
         { required: true, message: ERROR_MESSAGES.REQUIRED },
-        ValidationService.getArabicOnlyRule(),
+        ValidationService.getArabicWithNumbersRule(),
         { 
           min: VALIDATION_RULES.NAME.MIN_LENGTH, 
           message: ERROR_MESSAGES.MIN_LENGTH 

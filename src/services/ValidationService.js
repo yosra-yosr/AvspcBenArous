@@ -56,6 +56,15 @@ class ValidationService {
       message: ERROR_MESSAGES.ARABIC_ONLY
     };
   }
+
+   // ✅ NEW: Rule to allow Arabic letters, spaces, and numbers
+  static getArabicWithNumbersRule() {
+    return {
+      // Regex: Arabic letters (\u0600-\u06FF), spaces, and numbers (0-9)
+      pattern: /^[\u0600-\u06FF0-9\s]+$/,
+      message: 'يسمح فقط بالأحرف العربية والأرقام' // "Only Arabic letters and numbers allowed"
+    };
+  }
 }
 
 export default ValidationService;
